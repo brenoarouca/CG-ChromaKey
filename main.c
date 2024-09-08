@@ -8,6 +8,7 @@ int main(int argc, char *argv[]){
         printf("você esqueceu de fornecer o nome do arquivo!\n");
         return 0;
     }
+    
     for (int i = 1; i < argc; i++){
         Original = abrir_arquivo(argv[i]);
         char *nomeArq = strtok(argv[i], ".");
