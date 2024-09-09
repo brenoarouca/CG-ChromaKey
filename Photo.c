@@ -5,7 +5,7 @@
 
 IMAGEM* abrir_arquivo(char *nome_imagem){
     FILE *fpin;
-    if ((fpin = fopen(nome_imagem, "r")) == NULL){
+    if ((fpin = fopen(nome_imagem, MODO_LEITURA)) == NULL){
         erro();    
     }
     IMAGEM* imagem_aberta = ler_arquivo(fpin);
@@ -33,6 +33,10 @@ IMAGEM* ler_arquivo(FILE *fpin){
 
 IMAGEM *inicializa(){
     IMAGEM* img = (IMAGEM*) malloc(sizeof(IMAGEM));
+    if (img == NULL){
+        erro();
+    }
+    
     img->altura = 0;
     img->largura = 0;
     img->quantidade_cor = 0;
@@ -62,8 +66,14 @@ void alocar_Pixel(IMAGEM *img) {
     int largura = img->largura;
     int altura = img->altura;
     img->pixel = malloc(sizeof(PIXEL*) * altura);
+    if (img->pixel == NULL){
+        erro();
+    }
     for (int i = 0; i < altura; i++) {
         img->pixel[i] = malloc(sizeof(PIXEL) * largura);
+        if (img->pixel[i] == NULL){
+            erro();
+        }
     }
 }
 
@@ -73,7 +83,7 @@ FILE* nomeArquivo(char* nomeArq, char* color) {
     strcat(nomeImagem, "-");
     strcat(nomeImagem, color);
     strcat(nomeImagem, EXTENSAO);
-    return fopen(nomeImagem, "w");
+    return fopen(nomeImagem, MODO_CRIACAO);
 }
 
 void salvar_imagem(IMAGEM *imagem, char *nomeArq){

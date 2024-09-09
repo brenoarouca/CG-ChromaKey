@@ -3,6 +3,16 @@
 #include <stdio.h>
 #define EXTENSAO ".ppm"
 
+#if defined(_WIN32) || defined(_WIN64)
+    #define MODO_CRIACAO "wb"
+    #define MODO_LEITURA "rb"
+#elif defined(__linux__)
+    #define MODO_CRIACAO "w"
+    #define MODO_LEITURA "r"
+#else
+    #error "Sistema operacional não suportado"
+#endif
+
 typedef struct{
     int r, g, b;
 }PIXEL;
